@@ -9,7 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('webgl-pending');
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -1038,6 +1041,7 @@
     .webgl-on #space { opacity: 1; }
     .space-veil { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3, 4, 7, calc(var(--hero, 1) * .88)) 0%, rgba(3, 4, 7, calc(var(--hero, 1) * .62) ) 40%, rgba(3, 4, 7, calc(var(--hero, 1) * .15)) 62%, transparent 75%), radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(3, 4, 7, .62) 100%), rgba(4, 5, 8, var(--veil, 0)); }
     @media (max-width: 680px) { .space-veil { background: linear-gradient(180deg, rgba(3, 4, 7, calc(var(--hero, 1) * .9)) 0%, rgba(3, 4, 7, calc(var(--hero, 1) * .7)) 52%, rgba(3, 4, 7, calc(var(--hero, 1) * .1)) 80%, transparent 92%), radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(3, 4, 7, .62) 100%), rgba(4, 5, 8, var(--veil, 0)); } }
+    .webgl-pending .sphere-float, .webgl-pending .sphere-stage::before, .webgl-pending .sphere-stage::after, .webgl-pending .hero::before { opacity: 0; visibility: hidden; }
     .webgl-on .sphere-float, .webgl-on .sphere-stage::before, .webgl-on .sphere-stage::after, .webgl-on .hero::before { opacity: 0; visibility: hidden; }
     .webgl-on body, body.webgl-on { background: #030407; }
     .webgl-on h1, .webgl-on h2, .webgl-on .hero-description, .webgl-on .about-copy, .webgl-on .skills-intro, .webgl-on .projects-intro p { text-shadow: 0 1px 22px rgba(3, 4, 8, .9), 0 0 3px rgba(3, 4, 8, .6); }
@@ -1076,6 +1080,7 @@
         <div class="hero-actions">
           <a class="button button-primary" href="#projects"><span>Explore My Work</span><span class="button-arrow" aria-hidden="true">↘</span></a>
           <a class="button" href="#contact"><span>Let's Connect</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="https://drive.google.com/file/d/1XKWb7VWAnAaanbwNKi_Cuig4HXi-IxOD/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span>Download Resume</span><span class="button-arrow" aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-foot">
           <span class="status-strip">Building · Learning · Shipping</span>
@@ -1124,21 +1129,20 @@
       <div class="section-index reveal"><span>02</span> / Selected explorations</div>
       <div class="projects-intro reveal">
         <h2 id="projects-title">Things I've<br><span class="soft">been building.</span></h2>
-        <p>Three projects across full-stack development, private local AI, and browser-based security analysis.</p>
+        <p>From temporary file sharing to private local AI and campus issue reporting.</p>
       </div>
 
       <div class="project-grid">
         <article class="project-card featured reveal">
           <div class="project-topline">
-            <span class="project-kicker">Full-stack · Issue reporting</span>
+            <span class="project-kicker">In progress · Temporary file sharing</span>
             <span class="project-number">01 / 03</span>
           </div>
           <div class="project-content">
-            <h3>CampusFix AI</h3>
-            <p>A campus issue-reporting platform with a React and Vite report form and admin dashboard. Its FastAPI backend validates requests with Pydantic, stores reports in SQLite, and returns a category, priority, and short summary. Optional Gemini analysis falls back to a deterministic local classifier, so an AI key is not required.</p>
-            <div class="project-stack">React 18 &nbsp;·&nbsp; Vite &nbsp;·&nbsp; FastAPI &nbsp;·&nbsp; Pydantic &nbsp;·&nbsp; SQLite &nbsp;·&nbsp; Optional Gemini</div>
-            <p class="project-stack">Five REST endpoints · Priority filters · Mark resolved · Resume lists Vercel frontend and Render backend setup</p>
-            <a class="project-link" href="https://github.com/iamsaintzeno/campusfix-ai" target="_blank" rel="noopener noreferrer">
+            <h3>DropLink</h3>
+            <p>A no-account PC-to-phone file-sharing project, designed to use QR codes or short codes to start a transfer. The repository currently has a local frontend and API scaffold; file transfers, storage integration, expiry enforcement, and public deployment are still in progress.</p>
+            <div class="project-stack">React &nbsp;·&nbsp; Vite &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; FastAPI &nbsp;·&nbsp; Supabase planned</div>
+            <a class="project-link" href="https://github.com/iamsaintzeno/DropLink" target="_blank" rel="noopener noreferrer">
               View on GitHub <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -1150,9 +1154,9 @@
             <span class="project-number">02 / 03</span>
           </div>
           <div class="project-content">
-            <h3>DocuParse Edge</h3>
-            <p>An offline, object-oriented pipeline that extracts text from PDFs and .txt files, routes each file to the right extractor, and generates structured insights with a locally hosted Llama 3 model. Documents stay on the user's machine; no cloud API is required.</p>
-            <div class="project-stack">Python &nbsp;·&nbsp; Ollama Python bridge &nbsp;·&nbsp; Llama 3 (8B) &nbsp;·&nbsp; pypdf</div>
+            <h3>Document Analyzer</h3>
+            <p>An offline, object-oriented pipeline that extracts text from PDF and TXT files, routes files to the appropriate extractor, and generates summaries with a locally hosted Llama 3 model. It makes no network calls, keeping document data on the user's machine.</p>
+            <div class="project-stack">Python &nbsp;·&nbsp; Ollama &nbsp;·&nbsp; Llama 3 (8B) &nbsp;·&nbsp; pypdf</div>
             <a class="project-link" href="https://github.com/iamsaintzeno/Document-Analyzer" target="_blank" rel="noopener noreferrer">
               View on GitHub <span class="arrow" aria-hidden="true">↗</span>
             </a>
@@ -1161,16 +1165,15 @@
 
         <article class="project-card reveal">
           <div class="project-topline">
-            <span class="project-kicker">IEEE SYNAPSE 2026 · Six-hour build</span>
+            <span class="project-kicker">Full-stack · Issue reporting</span>
             <span class="project-number">03 / 03</span>
           </div>
           <div class="project-content">
-            <h3>Log Security Analyzer</h3>
-            <p>The resume describes a browser-only Apache/Nginx log analyzer that flags failed logins, SQL injection, path traversal, suspicious tool user agents, and sensitive-file probes. It reports per-IP risk scores, an attack timeline, top attackers, and copyable .htaccess / iptables / plain-IP blocklists.</p>
-            <div class="project-stack">JavaScript &nbsp;·&nbsp; Browser-based &nbsp;·&nbsp; Local log processing</div>
-            <p class="project-stack">Repository status: its README currently describes these features as planned.</p>
-            <a class="project-link" href="https://github.com/iamsaintzeno/LogAnalyser" target="_blank" rel="noopener noreferrer">
-              View on GitHub <span class="arrow" aria-hidden="true">↗</span>
+            <h3>CampusFix AI</h3>
+            <p>A campus issue tracker where reports are classified by category and priority, then shown in a dashboard for searching, filtering, and managing their status. Optional Gemini analysis has a local rule-based fallback, so the app can work without an AI key.</p>
+            <div class="project-stack">React 18 &nbsp;·&nbsp; Vite &nbsp;·&nbsp; FastAPI &nbsp;·&nbsp; SQLite &nbsp;·&nbsp; Optional Gemini</div>
+            <a class="project-link" href="https://campusfix-ai-rose.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Open live app <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -1329,7 +1332,14 @@
 
   <script type="module">
     const hasGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
-    if (hasGL) boot().catch((e) => console.warn("3D scene disabled, using CSS fallback:", e));
+    if (hasGL) {
+      boot().catch((e) => {
+        document.documentElement.classList.remove("webgl-pending");
+        console.warn("3D scene disabled, using CSS fallback:", e);
+      });
+    } else {
+      document.documentElement.classList.remove("webgl-pending");
+    }
 
     async function boot() {
       const [THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }, { RoomEnvironment }] = await Promise.all([
@@ -1494,7 +1504,11 @@
 
         veil.style.setProperty("--hero", (1 - sm(0, .2, ps)).toFixed(3)); veil.style.setProperty("--veil", (sm(.02, .12, ps) * .4).toFixed(3));
         comp.render();
-        if (!shown) { shown = true; document.documentElement.classList.add("webgl-on"); }
+        if (!shown) {
+          shown = true;
+          document.documentElement.classList.add("webgl-on");
+          document.documentElement.classList.remove("webgl-pending");
+        }
       };
       cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); document.documentElement.classList.remove("webgl-on"); });
       requestAnimationFrame(loop);
