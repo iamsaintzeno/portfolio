@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     document.documentElement.classList.add('js');
-    if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('webgl-pending');
   </script>
   <style>
     :root {
@@ -738,6 +737,8 @@
     .project-number { color: #6f7482; font-family: var(--mono); font-size: 10px; }
 
     .project-content { position: relative; z-index: 1; max-width: 490px; margin-top: 53px; }
+    .project-card.featured .project-topline { margin-bottom: 0; }
+    .project-card.featured .project-content { margin-block: auto; }
 
     .project-card h3 {
       margin-bottom: 12px;
@@ -1041,8 +1042,8 @@
     .webgl-on #space { opacity: 1; }
     .space-veil { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3, 4, 7, calc(var(--hero, 1) * .88)) 0%, rgba(3, 4, 7, calc(var(--hero, 1) * .62) ) 40%, rgba(3, 4, 7, calc(var(--hero, 1) * .15)) 62%, transparent 75%), radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(3, 4, 7, .62) 100%), rgba(4, 5, 8, var(--veil, 0)); }
     @media (max-width: 680px) { .space-veil { background: linear-gradient(180deg, rgba(3, 4, 7, calc(var(--hero, 1) * .9)) 0%, rgba(3, 4, 7, calc(var(--hero, 1) * .7)) 52%, rgba(3, 4, 7, calc(var(--hero, 1) * .1)) 80%, transparent 92%), radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(3, 4, 7, .62) 100%), rgba(4, 5, 8, var(--veil, 0)); } }
-    .webgl-pending .sphere-float, .webgl-pending .sphere-stage::before, .webgl-pending .sphere-stage::after, .webgl-pending .hero::before { opacity: 0; visibility: hidden; }
-    .webgl-on .sphere-float, .webgl-on .sphere-stage::before, .webgl-on .sphere-stage::after, .webgl-on .hero::before { opacity: 0; visibility: hidden; }
+    .sphere-float, .sphere-stage::before, .sphere-stage::after, .hero::before { transition: opacity 1.8s ease; }
+    .webgl-on .sphere-float, .webgl-on .sphere-stage::before, .webgl-on .sphere-stage::after, .webgl-on .hero::before { opacity: 0; }
     .webgl-on body, body.webgl-on { background: #030407; }
     .webgl-on h1, .webgl-on h2, .webgl-on .hero-description, .webgl-on .about-copy, .webgl-on .skills-intro, .webgl-on .projects-intro p { text-shadow: 0 1px 22px rgba(3, 4, 8, .9), 0 0 3px rgba(3, 4, 8, .6); }
     .webgl-on .skill-row, .webgl-on .about-aside { background: linear-gradient(90deg, rgba(5, 6, 10, .55), transparent); }
@@ -1333,12 +1334,14 @@
   <script type="module">
     const hasGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
     if (hasGL) {
-      boot().catch((e) => {
-        document.documentElement.classList.remove("webgl-pending");
+      const start = () => boot().catch((e) => {
         console.warn("3D scene disabled, using CSS fallback:", e);
       });
-    } else {
-      document.documentElement.classList.remove("webgl-pending");
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(start, { timeout: 1500 });
+      } else {
+        window.setTimeout(start, 250);
+      }
     }
 
     async function boot() {
@@ -1351,7 +1354,7 @@
       const veil = document.createElement("div"); veil.className = "space-veil"; veil.setAttribute("aria-hidden", "true"); cv.after(veil);
 
       const R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: "high-performance" });
-      R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+      R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5));
       R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
       const S = new THREE.Scene(); S.background = new THREE.Color(0x030407);
       S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -1507,7 +1510,6 @@
         if (!shown) {
           shown = true;
           document.documentElement.classList.add("webgl-on");
-          document.documentElement.classList.remove("webgl-pending");
         }
       };
       cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); document.documentElement.classList.remove("webgl-on"); });
