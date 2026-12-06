@@ -1,0 +1,5 @@
+.dock { justify-self: center; display: flex; align-items: center; gap: .25rem; padding: .45rem; max-width: calc(100% - 1.5rem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--color-muted) transparent; background: #292235e6; backdrop-filter: blur(14px); border: 1px solid var(--color-border); border-radius: 1.15rem; box-shadow: var(--shadow-panel); }
+.dock button { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border: 0; border-radius: var(--radius-control); color: var(--color-highlight); background: transparent; cursor: pointer; transition: background var(--duration-fast); }
+.dock button:first-child { border-right: 1px solid var(--color-border); border-radius: 0; }
+.dock button:hover, .dock button:focus-visible { background: #9b75f526; }
+.dock button:focus-visible { outline-offset: -3px; }

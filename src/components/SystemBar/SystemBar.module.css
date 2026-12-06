@@ -1,0 +1,8 @@
+.bar { display: flex; align-items: center; gap: 1rem; padding: .25rem clamp(.75rem, 3vw, 3rem); background: #18151f; border-bottom: 1px solid var(--color-border); }
+.bar strong, .bar time, .bar button { display: inline-flex; align-items: center; gap: .6rem; }
+.bar strong { font-size: .9rem; letter-spacing: .12em; color: var(--color-highlight); }
+.label, .bar time { font: .75rem var(--font-mono); color: var(--color-muted); }
+.bar button { margin-left: auto; min-height: 44px; min-width: 44px; justify-content: center; color: var(--color-text); background: transparent; border: 0; cursor: pointer; }
+.bar time { gap: 1rem; white-space: nowrap; }
+@media (max-width: 650px) { .label, .bar button span { display: none; } .bar { gap: .35rem; } }
+@media (max-width: 400px) { .bar time span { display: none; } }
