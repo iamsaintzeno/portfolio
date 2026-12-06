@@ -1,0 +1,66 @@
+.workspace {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+.header {
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) var(--workspace-gutter);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.brand {
+  color: var(--color-highlight);
+  font-size: var(--font-size-small);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+.desktop {
+  display: grid;
+  align-items: center;
+  min-inline-size: 0;
+  padding: clamp(var(--space-8), 10vh, var(--space-16)) var(--workspace-gutter);
+  background-image:
+    radial-gradient(ellipse at 84% 25%, #9b75f526, transparent 56%),
+    radial-gradient(ellipse at 4% 100%, #9b75f514, transparent 48%),
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: auto, auto, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
+}
+
+.intro {
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 72rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 8.5vw, 7rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.intro p {
+  margin: var(--space-4) 0 0;
+  color: var(--color-highlight);
+  font-size: clamp(1.25rem, 3.6vw, 2.75rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}

@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  --color-background: #101018;
+  --color-surface: #201b2d;
+  --color-primary: #9b75f5;
+  --color-highlight: #c4a7ff;
+  --color-text: #f2eff8;
+  --color-muted: #b8aec9;
+  --color-border: #c4a7ff29;
+  --color-grid: #c4a7ff0e;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font-size-small: 0.8125rem;
+
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-16: 4rem;
+  --workspace-gutter: clamp(var(--space-6), 6vw, var(--space-16));
+  --grid-size: 2.625rem;
+
+  --border-width: 1px;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --shadow-panel: 0 1rem 3rem #0006;
+  --duration-fast: 120ms;
+  --duration-standard: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-standard: 0ms;
+  }
+}
