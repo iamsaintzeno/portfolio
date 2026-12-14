@@ -1,10 +1,18 @@
 :root {
-  --background: #F5F3EE;
-  --surface: #E8E5DE;
-  --text: #242424;
-  --secondary: #706F68;
-  --accent: #34483C;
-  --border: #D9D6CE;
+  --background: #F4F0E6;
+  --surface: #E8E3D9;
+  --text: #172C49;
+  --secondary: #404D60;
+  --accent: var(--text);
+  --border: #CDC7BA;
+  --intro: #D8B461;
+  --portrait: #E4C8A4;
+  --education: #A5C9CC;
+  --experience: #C2C78F;
+  --resume: #D85B32;
+  --resume-ink: #090F1C;
+  --contact: #172C49;
+  --activity: #FFFFFF;
   --font: "DM Sans Variable", "Segoe UI", Arial, sans-serif;
   --radius: 8px;
   --placeholder: #DBD9CE;

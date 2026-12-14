@@ -3,7 +3,7 @@ export const profile = {
   displayName: 'Rushikesh',
   direction: 'Applied AI & Backend Engineering',
   introduction: "I'm a computer engineering student who enjoys understanding how software works and building practical, reliable systems.",
-  about: 'I’m a second-year computer engineering student in Pune. I explore backend systems and applied AI by building tools like DocuParse Edge, which summarizes documents offline.',
+  about: 'I’m a second-year computer engineering student in Pune. I explore backend systems and applied AI by building tools like Document Analyzer, which summarizes documents locally.',
   availability: 'Open to opportunities',
   education: {
     degree: 'B.Tech in Computer Engineering',
@@ -21,7 +21,6 @@ export const profile = {
   resumeDate: 'December 2026',
   achievements: {
     leetCode: { solved: 85, rating: 1440 },
-    takeUForward: { solved: 100 },
     hackathon: { name: 'IEEE SYNAPSE 2026', rank: 9, entries: 83 },
   },
   location: 'Pune, Maharashtra, India',
@@ -32,6 +31,7 @@ export const profile = {
     takeUForward: 'https://takeuforward.org/profile/rushisurose18',
     portfolio: 'https://portfolio-lime-xi-xdhmcoh9a7.vercel.app/',
     linkedIn: 'https://www.linkedin.com/in/rushikesh-surose-44a651391/',
+    x: { url: 'https://x.com/RushiSurose', username: '@RushiSurose' },
     email: 'rushisurose83@gmail.com',
     dsaTracker: 'https://github.com/iamsaintzeno/DSA-Cpp-Tracker',
   },

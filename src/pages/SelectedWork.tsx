@@ -1,4 +1,5 @@
-﻿import { ArrowUpRight, Monitor } from 'lucide-react';
+﻿import { ArrowUpRight } from 'lucide-react';
+import ProjectImage from '../components/ProjectImage';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import styles from './Home.module.css';
@@ -12,17 +13,16 @@ export default function SelectedWork() {
       </header>
       {projects.map(project => (
         <article key={project.id} className={project.id === 'droplink' ? styles.featured : styles.project}>
-          <div className={styles.placeholder}>
-            <Monitor aria-hidden /> Project screenshot
-          </div>
+          <ProjectImage project={project} thumbnail />
           <h3>
             <Link to={`/projects/${project.id}`}>
               {project.name} <ArrowUpRight aria-hidden />
             </Link>
           </h3>
-          {project.id === 'droplink'
-            ? <p>Project overview · <a href={project.links.repository}>Source code</a></p>
-            : <p>View project</p>}
+          <p>
+            {project.summary}
+            {project.id === 'droplink' && <> · <a href={project.links.repository}>Source code</a></>}
+          </p>
         </article>
       ))}
     </section>

@@ -1,0 +1,45 @@
+﻿.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card h3 a { width: 100%; }
+.card h3 svg:last-child { margin-left: auto; width: 18px; }
+.card h3 + p { margin: 0; }
+.annual { margin-top: auto; color: var(--text); }
+.annual strong { font-size: 1.6rem; }
+.image {
+  width: 100%;
+  justify-content: center;
+  min-height: 65px;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.image img { width: 100%; height: auto; }
+.readout { margin-top: 6px; font-size: .8rem; color: var(--secondary); }
+.card:has(> .image) .legend { display: none; }
+.legend {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 4px;
+  font-size: .8rem;
+  margin-bottom: auto;
+}
+.legend i { width: 10px; height: 10px; border-radius: 2px; background: #eeeeee; }
+.legend i:nth-child(2) { background: #c6e48b; }
+.legend i:nth-child(3) { background: #7bc96f; }
+.legend i:nth-child(4) { background: #239a3b; }
+.legend i:nth-child(5) { background: #196127; }
+.practice {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: .875rem;
+  border-top: 1px solid var(--border);
+}
