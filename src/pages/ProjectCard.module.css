@@ -1,0 +1,72 @@
+.project {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius);
+  perspective: 1800px;
+}
+
+.project:first-of-type { grid-column: 1 / -1; }
+.project button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* Sharing a grid cell lets either face set the height without a jump on flip. */
+.front, .back {
+  grid-area: 1 / 1;
+  position: relative;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  transition: transform 540ms cubic-bezier(.22,.65,.24,1);
+}
+
+.front { background: var(--surface); padding: var(--gap); transform: rotateY(0); }
+.project:first-of-type .front { padding: var(--padding); }
+.front h3 { margin-top: 6px; font-size: 1.125rem; }
+.front button { width: 100%; justify-content: space-between; }
+.front button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.front a { display: inline; position: relative; text-decoration: underline; text-underline-offset: .2em; }
+.front a:hover { text-decoration-thickness: 2px; }
+.front svg, .heading svg { transition: transform 200ms; }
+.front button:is(:hover, :focus-visible) svg { transform: rotate(55deg); }
+.heading button:is(:hover, :focus-visible) svg { transform: rotate(-55deg); }
+
+.back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(16px, 2vw, 28px);
+  color: var(--background);
+  background: var(--contact);
+  transform: rotateY(180deg);
+}
+
+.project[data-flipped="true"] .front { transform: rotateY(-180deg); }
+.project[data-flipped="true"] .back { transform: rotateY(0); }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.project .heading h3 { color: inherit; font-size: 1.25rem; }
+.heading button { flex: none; font-size: .875rem; }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid #f4f0e642; margin: 8px 0 16px; }
+.tabs button { font-size: .925rem; font-weight: 600; border-bottom: 2px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--intro); border-color: currentColor; }
+.tabs button:hover, .heading button:hover { color: var(--intro); }
+.back :focus-visible { outline-color: var(--background); }
+.panels { display: grid; line-height: 1.55; }
+.panels p { grid-area: 1 / 1; max-width: 65ch; }
+.panels [aria-hidden="true"] { visibility: hidden; }
+.project:first-of-type .panels { font-size: 1.0625rem; }
+
+@media (max-width: 640px) {
+  .project { grid-column: 1 / -1; }
+  .project:first-of-type .panels { font-size: inherit; }
+}

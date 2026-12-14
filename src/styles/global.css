@@ -18,6 +18,7 @@ body {
   flex-direction: column;
 }
 
+html { scroll-behavior: smooth; }
 main { flex: 1; }
 main:focus { outline: none; }
 h1, h2, p { margin: 0; }
@@ -39,6 +40,12 @@ a {
   text-decoration: none;
 }
 
+a:active { text-decoration: underline; }
+a .lucide { transition: transform 160ms ease-out; }
+a:is(:hover, :focus-visible) .lucide-arrow-up-right { transform: translate(2px, -2px); }
+a:is(:hover, :focus-visible) .lucide-arrow-left { transform: translateX(-3px); }
+a:is(:hover, :focus-visible) :is(.lucide-arrow-down, .lucide-download) { transform: translateY(2px); }
+.detail a { min-height: 44px; }
 a:hover { text-decoration: underline; text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 [id] { scroll-margin-top: var(--gap); }

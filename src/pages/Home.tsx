@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { ArrowDown, FileText, GraduationCap } from 'lucide-react';
 import campusCodeLogo from '../assets/campuscode-logo-mark.png';
 import Portrait from '../components/Portrait';
@@ -8,10 +9,50 @@ import SelectedWork from './SelectedWork';
 import Technologies from './Technologies';
 import styles from './Home.module.css';
 
+const cardSelector = `.${styles.grid} > :not(.${styles.group}), .${styles.group} article`;
+
+function handlePress(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  const card = (event.target as Element).closest(cardSelector);
+  card?.classList.toggle(styles.pressed, event.type === 'pointerdown');
+}
+
 export default function Home() {
+  const grid = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!grid.current || !('IntersectionObserver' in window)) return;
+    const tiles = grid.current.querySelectorAll<HTMLElement>(
+      `${cardSelector}, .${styles.group} > header`,
+    );
+    let nextStart = 0;
+    const observer = new IntersectionObserver(entries => {
+      const now = performance.now();
+      // Keep neighboring rows in sequence without queuing a long wait after a fast scroll.
+      nextStart = Math.max(now, Math.min(nextStart, now + 270));
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+        target.style.setProperty('--delay', `${nextStart - now}ms`);
+        target.classList.replace(styles.pending, styles.enter);
+        observer.unobserve(target);
+        nextStart += 135;
+      }
+    }, { rootMargin: '0px 0px -36px' });
+
+    tiles.forEach(tile => {
+      tile.classList.add(styles.pending);
+      observer.observe(tile);
+    });
+    return () => {
+      observer.disconnect();
+      tiles.forEach(tile => tile.classList.remove(styles.pending, styles.enter));
+    };
+  }, []);
+
   const { education, experience } = profile;
   return (
-    <div className={styles.grid}>
+    <div ref={grid} className={styles.grid}
+      onPointerDown={handlePress} onPointerUp={handlePress} onPointerCancel={handlePress}>
       <section className={styles.intro}>
         <p className={styles.label}>Introduction</p>
         <h1>Hi, I'm {profile.displayName}.</h1>

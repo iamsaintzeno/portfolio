@@ -1,5 +1,5 @@
 ﻿.study { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-.study > a { margin-block: 8px; }
+.study a { min-height: 40px; }
 .study header, .study section {
   padding: clamp(18px, 2.2vw, 30px);
   border-radius: var(--radius);

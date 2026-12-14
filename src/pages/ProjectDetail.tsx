@@ -1,7 +1,6 @@
 ﻿import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import ProjectImage from '../components/ProjectImage';
-import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
@@ -16,7 +15,6 @@ export default function ProjectDetail() {
 
   return (
     <article className={styles.study}>
-      <title>{`${project.name} | ${profile.fullName}`}</title>
       <BackToWork />
       <header>
         <p className={styles.label}>{project.category} · {project.status}</p>

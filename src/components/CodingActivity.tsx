@@ -37,13 +37,17 @@ function ProfileImage({ src, alt, name, days }: ImageProps) {
     return () => window.clearTimeout(timer);
   }, [loaded, failed]);
 
-  if (failed || src === '') {
-    return <a className={styles.image} href={href}>Activity unavailable. View {name} profile ↗</a>;
+  const imageClass = [styles.image, isGitHub ? styles.github : styles.leetCode].join(' ');
+  const unavailable = failed || src === '';
+  if (unavailable) {
+    return <div className={styles.fallback}>
+      <a className={imageClass} href={href}>Activity unavailable. View {name} profile ↗</a>
+    </div>;
   }
 
   return (
     <div>
-      <a href={href} className={styles.image}
+      <a href={href} className={imageClass}
         onFocus={() => days && setIndex(days.length - 1)}
         onBlur={() => setIndex(undefined)}
         onMouseLeave={() => setIndex(undefined)}
@@ -57,19 +61,17 @@ function ProfileImage({ src, alt, name, days }: ImageProps) {
       >
         {!loaded && <span role="status">Loading {name} activity…</span>}
         {src && (
-          <img src={src} alt={alt} referrerPolicy="no-referrer" hidden={!loaded}
+          <img src={src} alt={days?.length ? alt + ' Use arrow keys to explore dates.' : alt} referrerPolicy="no-referrer" hidden={!loaded}
             onLoad={() => setLoaded(new Date())} onError={() => setFailed(true)}
             onMouseMove={e => setIndex(dayAt(e.currentTarget, e.clientX, e.clientY, isGitHub))}
           />
         )}
       </a>
-      {loaded && (
-        <div className={styles.readout} role="status">
-          {day
+      <div className={styles.readout} role="status">
+        {loaded && (day
             ? `${day.date} · ${day.count} ${isGitHub ? 'contribution' : 'submission'}${day.count === 1 ? '' : 's'}`
-            : `Loaded ${loaded.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}`}
-        </div>
-      )}
+            : `Loaded ${loaded.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}`)}
+      </div>
     </div>
   );
 }
@@ -93,7 +95,7 @@ function GitHubActivity() {
         {summary ? <><strong>{summary.total.toLocaleString('en-US')}</strong> contributions</> : 'Contributions'} in the last year
       </div>
       <ProfileImage name="GitHub" src={githubChart} days={summary?.days}
-        alt={`GitHub contribution calendar for ${github} over the previous year. Use arrow keys to explore dates.`} />
+        alt={`GitHub contribution calendar for ${github} over the previous year.`} />
       <div className={styles.legend} aria-hidden>
         Less <i /><i /><i /><i /><i /> More
       </div>
@@ -150,7 +152,7 @@ function LeetCodeActivity() {
     loadLeetCard(controller.signal).then(({ image, alt, days }) => {
       if (!active) return;
       url = URL.createObjectURL(image);
-      setCard({ src: url, alt: alt + ' Use arrow keys to explore dates.', days });
+      setCard({ src: url, alt, days });
     }).catch(() => {
       if (active) setCard({ src: '', alt: '' });
     }).finally(() => clearTimeout(timer));

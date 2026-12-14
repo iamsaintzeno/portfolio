@@ -16,6 +16,7 @@ export type CaseStudy = {
   caption: string;
   problem: string;
   solution: string;
+  cardSolution: string;
   flowTitle: string;
   flow: readonly [stage: string, detail: string][];
   decisions: readonly [title: string, explanation: string][];
@@ -37,6 +38,7 @@ export const projects: readonly CaseStudy[] = [
     imageAlt: 'DropLink sender with a file picker and remaining transfer capacity',
     caption: 'Local sender prototype. The files stay on the device during this preview.',
     problem: 'Sending a file to myself through a chat leaves a copy behind. I wanted a handoff that works across networks, requires no account and expires without either person remembering to delete it.',
+    cardSolution: 'I built a React prototype that checks file limits and previews both sides of a transfer. The storage and cleanup code still needs to be connected to the interface.',
     solution: 'The React prototype checks the selection against a 10-file, 50 MiB total limit and previews sender and receiver states. FastAPI exposes a health check. I built the database operations, signing helpers and cleanup worker separately. Transfer routes do not connect the two sides yet.',
     flowTitle: 'Planned transfer lifecycle',
     flow: [
@@ -68,6 +70,7 @@ export const projects: readonly CaseStudy[] = [
     imageAlt: 'Workflow illustration showing PDF input, text extraction, Llama 3 inference via Ollama and streamed output',
     caption: 'Workflow illustration. The Python script extracts PDF text with pypdf and streams the response from Llama 3 through Ollama.',
     problem: 'A résumé contains contact details and work history. I wanted to ask specific questions about one without uploading its contents to a hosted model.',
+    cardSolution: 'My Python script extracts résumé text with pypdf and sends it to Llama 3 locally through Ollama. The summary appears as the model writes it.',
     solution: 'The DocumentAnalyzer class has separate PDF and UTF-8 text readers. The current script selects a fixed résumé PDF, asks for three technical strengths and a two-sentence project summary, and prints the response as it arrives.',
     flowTitle: 'From a PDF to terminal output',
     flow: [
@@ -100,6 +103,7 @@ export const projects: readonly CaseStudy[] = [
     imageAlt: 'CampusFix AI issue dashboard showing sample reports, priority filters and status controls',
     caption: 'Local dashboard with the four fictional reports included in the project.',
     problem: 'A broken fan and a leaking pipe can arrive in the same group chat. Someone has to find the room number, decide which issue needs attention first and remember whether anyone fixed it.',
+    cardSolution: 'I built a form and a dashboard for prioritizing, resolving and reopening reports. A local classifier handles reports when Gemini is unavailable.',
     solution: 'I built a reporting form and a dashboard where staff can filter by status or priority, search reports, resolve issues and reopen them. I added a local classifier so reporting still works without Gemini, and deployed the frontend on Vercel and the API on Render.',
     flowTitle: 'From report to resolution',
     flow: [
