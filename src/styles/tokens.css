@@ -1,0 +1,14 @@
+:root {
+  --background: #F5F3EE;
+  --surface: #E8E5DE;
+  --text: #242424;
+  --secondary: #706F68;
+  --accent: #34483C;
+  --border: #D9D6CE;
+  --font: "DM Sans Variable", "Segoe UI", Arial, sans-serif;
+  --radius: 8px;
+  --placeholder: #DBD9CE;
+  --gap: 10px;
+  --padding: 16px;
+  --width: 928px;
+}
