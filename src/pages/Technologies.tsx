@@ -1,6 +1,7 @@
 ﻿import { Brain, Cloud, CodeXml, Database, GitBranch, Server, Webhook, Wrench } from 'lucide-react';
 import { GitHubIcon } from '../components/SocialLinks';
 import { profile } from '../data/profile';
+import { skills } from '../data/skills';
 import styles from './Home.module.css';
 
 const toolkit = [
@@ -9,13 +10,20 @@ const toolkit = [
 ] as const;
 
 export default function Technologies() {
+  const { leetCode, takeUForward } = profile.achievements;
   return (
     <>
       <section className={styles.tech}>
         <p className={styles.label}>05 — Technologies</p>
         <h2>My technical toolkit</h2>
         <ul>
-          {toolkit.map(([name, Icon]) => <li key={name}><Icon aria-hidden />{name}</li>)}
+          {toolkit.map(([name, Icon]) => (
+            <li key={name}>
+              <Icon aria-hidden />
+              {name}
+              <small>{skills[name].join(' · ')}</small>
+            </li>
+          ))}
         </ul>
       </section>
       <section className={styles.group}>
@@ -33,9 +41,12 @@ export default function Technologies() {
         <article>
           <h3><a href={profile.links.leetCode}><CodeXml aria-hidden /> LeetCode</a></h3>
           <div className={styles.stats}>
-            <span>Solved —</span>
-            <div>Easy —<br />Medium —<br />Hard —</div>
+            <span>{leetCode.solved} solved</span>
+            <div>Rating {leetCode.rating.toLocaleString('en-US')}<br /><small>{profile.resumeDate}</small></div>
           </div>
+          <a className={styles.practice} href={profile.links.takeUForward}>
+            TakeUForward · {takeUForward.solved} solved
+          </a>
         </article>
       </section>
     </>

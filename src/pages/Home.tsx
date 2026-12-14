@@ -1,4 +1,5 @@
-﻿import { ArrowDown, CodeXml, FileText, GraduationCap, UserRound } from 'lucide-react';
+﻿import { ArrowDown, CodeXml, FileText, GraduationCap } from 'lucide-react';
+import Portrait from '../components/Portrait';
 import { Link } from 'react-router-dom';
 import SocialLinks from '../components/SocialLinks';
 import { profile } from '../data/profile';
@@ -7,40 +8,39 @@ import Technologies from './Technologies';
 import styles from './Home.module.css';
 
 export default function Home() {
-  const { education } = profile;
+  const { education, experience } = profile;
   return (
     <div className={styles.grid}>
       <section className={styles.intro}>
         <p className={styles.label}>Introduction</p>
         <h1>Hi, I'm {profile.displayName}.</h1>
-        <strong>Applied AI &amp; Backend Engineering</strong>
-        <p>Computer engineering student interested in building practical and reliable software.</p>
+        <strong>{profile.direction}</strong>
+        <p>{profile.introduction}</p>
         <div className={styles.links}>
           <Link to="/resume">Resume <ArrowDown aria-hidden /></Link>
           <SocialLinks />
         </div>
       </section>
-      <div className={styles.placeholder}>
-        <UserRound aria-hidden /> Portrait
-      </div>
+      <Portrait className={styles.placeholder} alt={profile.fullName} />
       <section id="about" tabIndex={-1}>
         <p className={styles.label}>01 — About</p>
         <h2>A little about me</h2>
-        <p>I study computer engineering in Pune. I like figuring out how things work, from web interfaces to AI tools that run locally.</p>
+        <p>{profile.about}</p>
       </section>
       <section>
         <p className={styles.label}>02 — Education</p>
         <GraduationCap className={styles.icon} aria-hidden />
         <h2>{education.degree}</h2>
-        <p>{education.institution} · Expected {education.expectedGraduationYear}</p>
+        <p>{education.institution}</p>
+        <p>CGPA {education.cgpa} · Expected graduation {education.expectedGraduationYear}</p>
       </section>
       <section className={styles.experience}>
         <p className={styles.label}>03 — Experience</p>
         <div>
           <CodeXml aria-hidden />
-          <div><h2>CampusCode</h2>Development contributions</div>
+          <div><h2>{experience.organization}</h2>{experience.role}</div>
         </div>
-        <p>Member of the CampusCode frontend team.</p>
+        <p>{experience.summary}</p>
       </section>
       <SelectedWork />
       <Technologies />
@@ -51,7 +51,7 @@ export default function Home() {
       </section>
       <section className={styles.contact} id="contact">
         <h2>Get in touch</h2>
-        <p>Open to opportunities</p>
+        <p>{profile.availability}</p>
         <div className={styles.links}><SocialLinks /></div>
       </section>
     </div>

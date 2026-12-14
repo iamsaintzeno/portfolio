@@ -6,7 +6,7 @@ export default function Resume() {
   return (
     <article className="detail">
       <h1>Resume</h1>
-      <p>{profile.fullName} · December 2026</p>
+      <p>{profile.fullName} · {profile.resumeDate}</p>
       <a href={resumeUrl}>Open PDF</a>
       <a href={resumeUrl} download={profile.resume.fileName}>
         Download PDF <Download aria-hidden />

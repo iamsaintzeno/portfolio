@@ -16,16 +16,16 @@ export const projects: readonly Project[] = [
     id: 'droplink',
     name: 'DropLink',
     category: 'Temporary file sharing',
-    description: 'A no-account PC-to-phone file-sharing project designed to start a transfer with a QR code or short code.',
-    stack: ['React', 'Vite', 'TypeScript', 'FastAPI'],
-    status: 'In progress. The local frontend and API are scaffolded. Transfers, Supabase storage, expiry enforcement, and public deployment are planned.',
+    description: 'I’m building DropLink to move files from a computer to a phone without signing in. The idea is to scan a QR code or enter a short code.',
+    stack: ['React', 'Vite', 'TypeScript', 'FastAPI', 'Supabase'],
+    status: 'In progress. I’m designing uploads to private storage using signed URLs and checking expiry when someone requests a file.',
     links: { repository: 'https://github.com/iamsaintzeno/DropLink' },
   },
   {
     id: 'docuparse-edge',
     name: 'DocuParse Edge',
     category: 'Local-first document intelligence',
-    description: 'An offline, object-oriented pipeline routes PDF and TXT files to the appropriate text extractor and summarizes them with a locally hosted Llama 3 model. Documents stay on the user’s machine.',
+    description: 'I built DocuParse Edge to summarize PDFs and text files offline. It picks an extractor for each file type and runs Llama 3 locally, so the documents stay on the computer.',
     stack: ['Python', 'Ollama', 'Llama 3 (8B)', 'pypdf'],
     links: { repository: 'https://github.com/iamsaintzeno/Document-Analyzer' },
   },
@@ -34,10 +34,13 @@ export const projects: readonly Project[] = [
 
 // Keep the original project record separate from the selected work.
 export const campusFix: Project = {
-    id: 'campusfix-ai',
-    name: 'CampusFix AI',
-    category: 'Campus issue reporting',
-    description: 'Classifies campus reports by category and priority and provides a dashboard for searching, filtering, and updating their status. Optional Gemini analysis has a local rule-based fallback.',
-    stack: ['React 18', 'Vite', 'FastAPI', 'SQLite', 'Gemini (optional)'],
-    links: { demo: 'https://campusfix-ai-rose.vercel.app/' },
+  id: 'campusfix-ai',
+  name: 'CampusFix AI',
+  category: 'Campus issue reporting',
+  description: 'I deployed CampusFix AI on Vercel and Render. It sorts reports into six categories and three priority levels, using local rules if the Gemini API is unavailable.',
+  stack: ['Python', 'React 18', 'Vite', 'FastAPI', 'SQLite', 'Gemini API'],
+  links: {
+    repository: 'https://github.com/iamsaintzeno/campusfix-ai',
+    demo: 'https://campusfix-ai-rose.vercel.app/',
+  },
 };
