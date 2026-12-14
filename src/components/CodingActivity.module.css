@@ -1,0 +1,54 @@
+﻿.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card h3 a { width: 100%; min-height: 36px; }
+.card h3 svg:last-child { margin-left: auto; width: 18px; }
+.card h3 + p { margin: 0; }
+.annual { margin-top: auto; color: var(--text); min-height: 2.32rem; line-height: 2.32rem; }
+.annual strong { font-size: 1.6rem; }
+.image {
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  text-align: center;
+  font-size: .9rem;
+}
+
+/* Preserve each provider's intrinsic frame during loading and outages. */
+.github { aspect-ratio: 663 / 104; }
+.leetCode { aspect-ratio: 500 / 320; }
+.image img { width: 100%; height: 100%; object-fit: contain; }
+.fallback { padding-bottom: calc(6px + 1.16rem); }
+.readout { min-height: 1.16rem; margin-top: 6px; font-size: .8rem; color: var(--secondary); }
+.card:has(> .fallback) .legend { visibility: hidden; }
+.legend {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 4px;
+  font-size: .8rem;
+  margin-bottom: auto;
+}
+.legend i { width: 10px; height: 10px; border-radius: 2px; background: #eeeeee; }
+.legend i:nth-child(2) { background: #c6e48b; }
+.legend i:nth-child(3) { background: #7bc96f; }
+.legend i:nth-child(4) { background: #239a3b; }
+.legend i:nth-child(5) { background: #196127; }
+.practice {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  width: 100%;
+  margin-top: auto;
+  min-height: 44px;
+  padding-top: 10px;
+  font-size: .875rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 360px), (min-width: 641px) and (max-width: 700px) {
+  .practice { flex-direction: column; align-items: start; }
+}

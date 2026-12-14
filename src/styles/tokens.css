@@ -1,0 +1,21 @@
+:root {
+  --background: #F4F0E6;
+  --surface: #E8E3D9;
+  --text: #172C49;
+  --secondary: #404D60;
+  --accent: var(--text);
+  --border: #CDC7BA;
+  --intro: #D8B461;
+  --portrait: #E4C8A4;
+  --education: #A5C9CC;
+  --experience: #C2C78F;
+  --resume: #D85B32;
+  --resume-ink: #090F1C;
+  --contact: #172C49;
+  --activity: #FFFFFF;
+  --font: "DM Sans Variable", "Segoe UI", Arial, sans-serif;
+  --radius: 8px;
+  --gap: 10px;
+  --padding: 16px;
+  --width: 928px;
+}

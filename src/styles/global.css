@@ -1,0 +1,77 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 400 1rem/1.55 var(--font);
+  overflow-wrap: anywhere;
+}
+
+#root {
+  width: min(var(--width), 100% - 2 * var(--padding));
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+html { scroll-behavior: smooth; }
+main { flex: 1; }
+main:focus { outline: none; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -.035em; }
+h2, h3 { margin: 0; font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
+h1, h2, h3 { font-weight: 600; }
+
+a, h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+a {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:active { text-decoration: underline; }
+a .lucide { transition: transform 160ms ease-out; }
+a:is(:hover, :focus-visible) .lucide-arrow-up-right { transform: translate(2px, -2px); }
+a:is(:hover, :focus-visible) .lucide-arrow-left { transform: translateX(-3px); }
+a:is(:hover, :focus-visible) :is(.lucide-arrow-down, .lucide-download) { transform: translateY(2px); }
+.detail a { min-height: 44px; }
+a:hover { text-decoration: underline; text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+[id] { scroll-margin-top: var(--gap); }
+.lucide { width: 1.1em; height: 1.1em; flex: none; stroke-width: 1.7; }
+
+.skip {
+  position: absolute;
+  top: -10rem;
+  background: var(--background);
+  padding: .75rem;
+  z-index: 1;
+}
+
+.skip:focus { top: 1rem; }
+
+.detail {
+  max-width: 68ch;
+  margin: 6vh auto;
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

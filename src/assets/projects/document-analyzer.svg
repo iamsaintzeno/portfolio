@@ -1,0 +1,55 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Document Analyzer workflow illustration</title>
+  <desc id="desc">A PDF goes through text extraction with pypdf, local inference using Llama 3 through Ollama, and a streamed response.</desc>
+  <defs>
+    <path id="arrow" d="M-17 0h34M6-11 17 0 6 11"/>
+    <path id="pins" d="M-20-42v-13M0-42v-13M20-42v-13"/>
+  </defs>
+  <rect width="960" height="600" fill="#F4F0E6"/>
+  <g fill="#172C49" font-family="'DM Sans Variable', 'DM Sans', 'Segoe UI', Arial, sans-serif">
+    <circle cx="59" cy="64" r="12" fill="#D85B32"/>
+    <text x="88" y="73" font-size="26" font-weight="600" letter-spacing="3">WORKFLOW ILLUSTRATION</text>
+    <text x="44" y="162" font-size="72" font-weight="700" letter-spacing="-3">Document Analyzer</text>
+    <path d="M48 204H912" stroke="#172C49" stroke-width="2"/>
+    <rect x="48" y="255" width="174" height="174" rx="16" fill="#D8B461"/>
+    <rect x="278" y="255" width="174" height="174" rx="16" fill="#A5C9CC"/>
+    <rect x="508" y="255" width="174" height="174" rx="16" fill="#C2C78F"/>
+    <rect x="738" y="255" width="174" height="174" rx="16" fill="#E4C8A4"/>
+    <g fill="none" stroke="#172C49" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#arrow" x="250" y="342"/>
+      <use href="#arrow" x="480" y="342"/>
+      <use href="#arrow" x="710" y="342"/>
+      <g transform="translate(135 342)">
+        <path d="M-38-51H9L38-22V51H-38ZM9-51v29h29"/>
+        <path d="M-21 6h42M-21 24H7"/>
+      </g>
+      <g transform="translate(365 342)">
+        <path d="M-49-24v-22h22M27-46h22v22M49 24v22H27M-27 46h-22V24"/>
+        <path d="M-25-18h50M-25 0h50M-25 18H5"/>
+      </g>
+      <g transform="translate(595 342)">
+        <rect x="-42" y="-42" width="84" height="84" rx="9"/>
+        <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+        <use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+        <path d="M-21-14 0 15 21-14M-21-14h42"/>
+        <g fill="#F4F0E6"><circle cx="-21" cy="-14" r="7"/><circle cx="21" cy="-14" r="7"/><circle cy="15" r="7"/></g>
+      </g>
+      <g transform="translate(825 342)">
+        <path d="M-51-41h102v69H-9L-36 49V28h-15Z"/>
+        <path d="M-31-16h62M-31 3H3M15-4v14"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="32" font-weight="600">
+      <text x="135" y="490">PDF</text>
+      <text x="365" y="490">Text</text>
+      <text x="595" y="490">Llama 3</text>
+      <text x="825" y="490">Streamed</text>
+      <g font-size="28" font-weight="400">
+        <text x="135" y="530">input</text>
+        <text x="365" y="530">extraction</text>
+        <text x="595" y="530">via Ollama</text>
+        <text x="825" y="530">response</text>
+      </g>
+    </g>
+  </g>
+</svg>
