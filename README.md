@@ -41,7 +41,7 @@ There is no automated test script in package.json. Check the production preview 
 ## Coding activity
 
 - GitHub uses [ghchart](https://ghchart.rshah.org/iamsaintzeno) for the image and [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api) for the yearly total and dates. Their caches may differ.
-- [LeetCard](https://github.com/JacobLinCool/LeetCode-Stats-Card) supplies the light card and solved counts. When the entire heatmap is empty, the browser requests the public submission calendar from [LeetCode User Stats](https://leetcode-api-faisalshohag.vercel.app/). The SVG stays isolated as an image.
+- [LeetCard](https://github.com/JacobLinCool/LeetCode-Stats-Card) supplies the light card and solved counts. In parallel, the browser requests solved counts and the public submission calendar from [LeetCode User Stats](https://leetcode-api-faisalshohag.vercel.app/). Either provider can supply the initial counts. Only an empty heatmap uses the secondary calendar. If the card fails or times out after eight seconds, the UI keeps any verified counts and offers a retry and profile link. The SVG stays isolated as an image.
 - TakeUForward reads public profile HTML through `/api/takeuforward`. The client refreshes on load, visibility changes and every five minutes while visible. Successful reads can be cached in memory for five minutes and over HTTP for one minute.
 
 These are unofficial integrations. Provider downtime, rate limits, HTML changes and SVG changes can affect availability or date readouts. The loaded time is local to the browser. Missing live data falls back to a profile link. See [coding activity notes](CODING-ACTIVITY.md) for details.

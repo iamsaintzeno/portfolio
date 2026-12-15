@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import { ArrowUpRight, CodeXml } from 'lucide-react';
 import { profile } from '../data/profile';
-import { github, githubChart, githubSummary, loadLeetCard, type ActivityDay } from '../services/codingProfiles';
+import { github, githubChart, githubSummary, leetcode, loadLeetCard, type ActivityDay, type SolvedCounts } from '../services/codingProfiles';
 import { GitHubIcon } from './SocialLinks';
 import styles from './CodingActivity.module.css';
 
@@ -142,31 +142,62 @@ function TakeUForwardActivity() {
   );
 }
 
-function LeetCodeActivity() {
-  const [card, setCard] = useState<Omit<ImageProps, 'name'>>({ alt: 'LeetCode activity' });
+function LeetCodePreview() {
+  const [card, setCard] = useState<Omit<ImageProps, 'name'>>();
+  const [counts, setCounts] = useState<SolvedCounts>();
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    let active = true;
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
     let url: string | undefined;
-    loadLeetCard(controller.signal).then(({ image, alt, days }) => {
-      if (!active) return;
+    loadLeetCard(signal, data => {
+      if (!signal.aborted) setCounts(data);
+    }).then(async ({ image, alt, days }) => {
+      if (controller.signal.aborted) return;
       url = URL.createObjectURL(image);
-      setCard({ src: url, alt, days });
+      const preview = new Image();
+      preview.src = url;
+      await preview.decode();
+      if (!controller.signal.aborted) setCard({ src: url, alt, days });
     }).catch(() => {
-      if (active) setCard({ src: '', alt: '' });
-    }).finally(() => clearTimeout(timer));
+      if (!controller.signal.aborted) setFailed(true);
+    });
     return () => {
-      active = false;
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, []);
+  }, [attempt]);
 
+  if (card) return <ProfileImage name="LeetCode" {...card} />;
+  return (
+    <div className={styles.fallback}>
+      <div className={`${styles.leetCode} ${styles.summary}`}>
+        <a href={profile.links.leetCode}>@{leetcode} <ArrowUpRight aria-hidden /></a>
+        {counts && (
+          <div>
+            <strong>{counts.total} solved</strong>
+            <p>{counts.easy} Easy · {counts.medium} Medium · {counts.hard} Hard</p>
+          </div>
+        )}
+        <div role="status">
+          {failed ? (counts ? 'Heatmap unavailable' : 'Activity unavailable') :
+            (counts ? 'Loading heatmap…' : 'Fetching recent activity…')}
+        </div>
+        {failed && <button onClick={() => {
+          setFailed(false);
+          setAttempt(n => n + 1);
+        }}>Retry</button>}
+      </div>
+    </div>
+  );
+}
+
+function LeetCodeActivity() {
   return (
     <article className={styles.card}>
       <h3><a href={profile.links.leetCode}><CodeXml aria-hidden /> LeetCode <ArrowUpRight aria-hidden /></a></h3>
-      <ProfileImage name="LeetCode" {...card} />
+      <LeetCodePreview />
       <TakeUForwardActivity />
     </article>
   );

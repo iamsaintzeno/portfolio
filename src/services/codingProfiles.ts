@@ -25,9 +25,28 @@ export async function githubSummary(signal: AbortSignal) {
   return { total, days };
 }
 
+export type SolvedCounts = { total: number; easy: number; medium: number; hard: number };
+
+function validateCounts(counts: SolvedCounts) {
+  if (Object.values(counts).some(n => !Number.isSafeInteger(n) || n < 0) ||
+    counts.total !== counts.easy + counts.medium + counts.hard) {
+    throw new Error('Invalid solved counts');
+  }
+  return counts;
+}
+
+async function leetStats(signal: AbortSignal, showCounts: (counts: SolvedCounts) => void) {
+  const response = await request(`https://leetcode-api-faisalshohag.vercel.app/${leetcode}`, signal);
+  const { submissionCalendar, totalSolved, easySolved, mediumSolved, hardSolved } = await response.json();
+  showCounts(validateCounts({ total: totalSolved, easy: easySolved, medium: mediumSolved, hard: hardSolved }));
+  if (!submissionCalendar || Array.isArray(submissionCalendar) || typeof submissionCalendar !== 'object'
+    || (totalSolved > 0 && !Object.keys(submissionCalendar).length)) return undefined;
+  return submissionCalendar as Record<string, number>;
+}
+
 // LeetCard orders the existing 52 × 7 cells newest first, at UTC midnight.
 // Its userCalendar lookup can return an entirely blank grid for active users.
-async function calendarDays(svg: Document, cells: Element[], signal: AbortSignal) {
+async function calendarDays(svg: Document, cells: Element[], calendar: ReturnType<typeof leetStats>) {
   const end = svg.getElementById('ext-heatmap-to')?.textContent?.split('.').map(Number);
   if (!end || end.length !== 3) throw new Error('Missing submission calendar');
   const latest = Date.UTC(end[0], end[1] - 1, end[2]) / 1000;
@@ -35,13 +54,8 @@ async function calendarDays(svg: Document, cells: Element[], signal: AbortSignal
   const colors = ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'];
   let fallback: Record<string, number> | undefined;
   if (cells.every(cell => cell.classList.contains('ext-heatmap-0'))) {
-    const response = await request(`https://leetcode-api-faisalshohag.vercel.app/${leetcode}`, signal);
-    const { submissionCalendar, totalSolved } = await response.json();
-    if (!submissionCalendar || Array.isArray(submissionCalendar) || typeof submissionCalendar !== 'object'
-      || !Number.isSafeInteger(totalSolved) || (totalSolved > 0 && !Object.keys(submissionCalendar).length)) {
-      throw new Error('Missing submission data');
-    }
-    fallback = submissionCalendar;
+    fallback = await calendar;
+    if (!fallback) throw new Error('Missing submission data');
   }
   return cells.map((cell, index) => {
     const timestamp = latest - index * 86400;
@@ -53,7 +67,9 @@ async function calendarDays(svg: Document, cells: Element[], signal: AbortSignal
   }).reverse();
 }
 
-export async function loadLeetCard(signal: AbortSignal) {
+export async function loadLeetCard(signal: AbortSignal, showCounts: (counts: SolvedCounts) => void) {
+  // Either provider can display verified totals while the full card is pending.
+  const calendar = leetStats(signal, showCounts).catch(() => undefined);
   const response = await request(leetCard, signal);
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
   const cells = Array.from(svg.querySelectorAll('#ext-heatmap-blocks rect'));
@@ -64,10 +80,11 @@ export async function loadLeetCard(signal: AbortSignal) {
   const counts = ['total-solved-text', 'easy-solved-count', 'medium-solved-count', 'hard-solved-count']
     .map(id => svg.getElementById(id)?.textContent?.trim().split('/')[0].trim());
   if (counts.some(value => !value || !/^\d+$/.test(value))) throw new Error('Missing solved counts');
-  const days = await calendarDays(svg, cells, signal);
+  const [total, easy, medium, hard] = counts.map(Number);
+  showCounts(validateCounts({ total, easy, medium, hard }));
+  const days = await calendarDays(svg, cells, calendar);
 
   // Keep external markup isolated in an image. Never inject it into the page.
   const image = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
-  const [total, easy, medium, hard] = counts;
   return { image, days, alt: `${leetcode} on LeetCode. ${total} solved, ${easy} easy, ${medium} medium, ${hard} hard. Submission activity over 52 weeks.` };
 }
