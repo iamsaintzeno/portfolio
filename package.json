@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "editor": "vite --config editor/vite.config.ts --open /editor/",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "build": "vite build",
