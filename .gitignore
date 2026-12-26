@@ -42,3 +42,8 @@ references/
 
 # Local configuration
 *.local
+# Temporary files from local editor saves
+*.tmp
+
+# Local portfolio editor
+/editor/
