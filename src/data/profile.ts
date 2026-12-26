@@ -14,8 +14,8 @@ export const profile = {
   },
   experience: {
     organization: 'CampusCode',
-    role: 'Frontend team member',
-    summary: 'I work on the student dashboard and navigation bar to help students find what they need.',
+    role: 'Frontend Developer · Present',
+    summary: 'Contributing to the development of CampusCode\'s student platform, building responsive interfaces, improving navigation, and refining the student dashboard experience.',
   },
   // Snapshot from the résumé, independent of current profile totals.
   resumeDate: 'December 2026',
